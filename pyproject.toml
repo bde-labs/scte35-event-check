@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scte35-event-check"
+version = "0.1.0"
+description = "Offline checker for synthetic SCTE 35 Part 1 and Part 2 cue messages, CRC framing, and event counters."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["scte35", "broadcast", "hls", "video", "streaming", "validation", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+scte35-event-check = "scte35_event_check.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/scte35-event-check"
+Repository = "https://github.com/bde-labs/scte35-event-check"
+Issues = "https://github.com/bde-labs/scte35-event-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["scte35_event_check*"]

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")"
+set -eu
+python3 -B -m unittest discover -s tests -v
+for mode in plain stated; do
+  if [ "$mode" = stated ]; then
+    output=$(python3 -B -m scte35_event_check --stated samples/clean_stated.json samples/clean_messages.txt)
+  else
+    output=$(python3 -B -m scte35_event_check samples/clean_messages.txt)
+  fi
+  [ -z "$output" ]
+  status=0
+  if [ "$mode" = stated ]; then
+    output=$(python3 -B -m scte35_event_check --stated samples/bad_stated.json samples/bad_messages.txt) || status=$?
+    [[ "$output" == *'2 time error'* && "$output" == *'2 remain-double-subtracted error'* ]]
+    [ "$(printf '%s\n' "$output" | wc -l)" -eq 5 ]
+  else
+    output=$(python3 -B -m scte35_event_check samples/bad_messages.txt) || status=$?
+    [ "$(printf '%s\n' "$output" | wc -l)" -eq 3 ]
+  fi
+  [ "$status" -eq 1 ]
+  [[ "$output" == *'1 section error'* && "$output" == *'3 event-descriptor error'* && "$output" == *'4 elapsed-remain error'* ]]
+done
+[ -z "$(find . -type d -name __pycache__ -print -quit)" ]
